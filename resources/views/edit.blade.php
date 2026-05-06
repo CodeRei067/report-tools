@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tanggapi</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+  </head>
+  <body>
+  <form action="{{ route('keluhan.update', $keluhan->id) }}" method="POST">
+    @csrf
+     @method('PUT')
+     <h2 class="text-center">Tanggapi</h2>
+
+  <div class="mb-3">
+    <label class="form-label">Keluhan</label>
+    <input type="text" class="form-control" id="keluhan" name="keluhan" value="{{ old('keluhan', $keluhan->keluhan) }}" required>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Isi Keluhan</label>
+    <input type="text" class="form-control" id="why" name="why" value="{{ old('why', $keluhan->why) }}" required>
+  </div>
+
+  <button type="submit" class="btn btn-warning">Submit</button>
+
+ </form>
+  <br>
+ <a href="{{ route('keluhan.index') }}" class="btn btn-primary">Batal</a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+  </body>
+</html>
